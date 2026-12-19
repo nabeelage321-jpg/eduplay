@@ -162,17 +162,18 @@ export default async function PlayGamesPage({ params: paramsPromise }: { params:
             the standalone tool pages are discoverable; they stay out
             of sitemap.xml by site policy. */}
         <nav
-          aria-label="Free classroom wheel tools"
+          aria-label="Free classroom tools"
           style={{ textAlign: 'center', marginTop: '2.5rem' }}
         >
           <p style={{ fontWeight: 600, marginBottom: '0.75rem' }}>
-            Free classroom wheels — spin to pick
+            Free classroom tools — spin, pick and choose
           </p>
           <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'center', flexWrap: 'wrap' }}>
             {[
               { slug: 'color-wheel-spinner', label: '🎨 Color wheel spinner' },
               { slug: 'country-wheel', label: '🌍 Country wheel' },
               { slug: 'random-name-picker', label: '🎡 Random name picker' },
+              { slug: 'would-you-rather-for-kids', label: '🤔 Would you rather for kids' },
             ].map((t) => (
               <a
                 key={t.slug}
