@@ -1,3 +1,4 @@
+import type React from 'react'
 // src/components/game/GameModeSelector.tsx
 
 'use client';
@@ -17,7 +18,7 @@ export default function GameModeSelector({
   selectedMode,
   onSelect,
   disabled = false,
-}: GameModeSelectorProps): JSX.Element {
+}: GameModeSelectorProps): React.JSX.Element {
   const t = useTranslations('game');
   const modes = Object.values(GAME_MODE_CONFIGS);
 

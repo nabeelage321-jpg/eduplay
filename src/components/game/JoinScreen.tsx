@@ -1,3 +1,4 @@
+import type React from 'react'
 // src/components/game/JoinScreen.tsx
 
 'use client';
@@ -17,7 +18,7 @@ export default function JoinScreen({
   onJoin,
   isLoading = false,
   error,
-}: JoinScreenProps): JSX.Element {
+}: JoinScreenProps): React.JSX.Element {
   const t = useTranslations('game');
   const [roomCode, setRoomCode] = useState<string>('');
   const [nickname, setNickname] = useState<string>('');

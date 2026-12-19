@@ -1,3 +1,4 @@
+import type React from 'react'
 // src/components/game/QuestionDisplay.tsx
 
 'use client';
@@ -36,7 +37,7 @@ export default function QuestionDisplay({
   onHint,
   isLoading = false,
   disabled = false,
-}: QuestionDisplayProps): JSX.Element {
+}: QuestionDisplayProps): React.JSX.Element {
   const t = useTranslations('game');
   const [selectedAnswer, setSelectedAnswer] = useState<string>('');
   const [timeRemaining, setTimeRemaining] = useState<number>(timeLimit);

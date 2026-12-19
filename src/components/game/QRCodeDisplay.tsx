@@ -1,3 +1,4 @@
+import type React from 'react'
 // src/components/game/QRCodeDisplay.tsx
 
 'use client';
@@ -14,7 +15,7 @@ interface QRCodeDisplayProps {
 export default function QRCodeDisplay({
   roomCode,
   size = 200,
-}: QRCodeDisplayProps): JSX.Element {
+}: QRCodeDisplayProps): React.JSX.Element {
   const t = useTranslations('game');
   const canvasRef = useRef<HTMLCanvasElement>(null);
 

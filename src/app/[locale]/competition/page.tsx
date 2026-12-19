@@ -52,12 +52,14 @@ function hasFeaturedCompetition(
 }
 
 export async function generateMetadata({
-  params,
-  searchParams,
+  params: paramsPromise,
+  searchParams: searchParamsPromise,
 }: {
-  params: { locale: string }
-  searchParams: Record<string, string | string[] | undefined>
+  params: Promise<{ locale: string }>
+  searchParams: Promise<Record<string, string | string[] | undefined>>
 }): Promise<Metadata> {
+  const params = await paramsPromise
+  const searchParams = await searchParamsPromise
   const challenge = parseChallengeParams(searchParams)
   const openGraph = { title: PAGE_TITLE_TAG, description: PAGE_DESCRIPTION }
   const twitter = { card: 'summary', title: PAGE_TITLE_TAG, description: PAGE_DESCRIPTION }
@@ -80,11 +82,13 @@ export async function generateMetadata({
 }
 
 interface CompetitionPageProps {
-  params: { locale: string }
-  searchParams: Record<string, string | string[] | undefined>
+  params: Promise<{ locale: string }>
+  searchParams: Promise<Record<string, string | string[] | undefined>>
 }
 
-export default function CompetitionPage({ params, searchParams }: CompetitionPageProps) {
+export default async function CompetitionPage({ params: paramsPromise, searchParams: searchParamsPromise }: CompetitionPageProps) {
+  const params = await paramsPromise
+  const searchParams = await searchParamsPromise
   const challenge = parseChallengeParams(searchParams)
   const featured = hasFeaturedCompetition(challenge)
   const partialLink = !featured && (challenge.gameId !== '' || challenge.pin !== '')

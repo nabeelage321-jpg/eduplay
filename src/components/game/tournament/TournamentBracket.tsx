@@ -1,3 +1,4 @@
+import type React from 'react'
 // src/components/game/tournament/TournamentBracket.tsx
 
 'use client';
@@ -16,7 +17,7 @@ export default function TournamentBracketComponent({
   bracket,
   onMatchClick,
   isLoading = false,
-}: TournamentBracketProps): JSX.Element {
+}: TournamentBracketProps): React.JSX.Element {
   const t = useTranslations('game');
 
   const getMatchStatus = (match: TournamentMatch): string => {

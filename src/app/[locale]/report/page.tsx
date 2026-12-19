@@ -11,11 +11,12 @@ export const metadata: Metadata = {
 }
 
 interface ReportPageProps {
-  params: { locale: string }
-  searchParams: Record<string, string | string[] | undefined>
+  params: Promise<{ locale: string }>
+  searchParams: Promise<Record<string, string | string[] | undefined>>
 }
 
-export default function ReportPage({ searchParams }: ReportPageProps) {
+export default async function ReportPage({ searchParams: searchParamsPromise }: ReportPageProps) {
+  const searchParams = await searchParamsPromise
   const rawPin = searchParams.pin
   const pin = Array.isArray(rawPin) ? rawPin[0] ?? '' : rawPin ?? ''
   return (

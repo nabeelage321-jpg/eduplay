@@ -3,7 +3,7 @@ import MakeGameFunnel from '@/components/funnel/MakeGameFunnel'
 import type { SupportedLocale } from '@/types'
 
 interface Props {
-  params: { locale: SupportedLocale }
+  params: Promise<{ locale: SupportedLocale }>
 }
 
 export const metadata: Metadata = {
@@ -19,7 +19,8 @@ export const metadata: Metadata = {
  * /create?type=<slug> with that type preselected — reusing the existing
  * single-game maker entry, not a new maker.
  */
-export default function MakePage({ params }: Props) {
+export default async function MakePage({ params: paramsPromise }: Props) {
+  const params = await paramsPromise
   const isRTL = params.locale === 'ur' || params.locale === 'ar'
   return (
     <div dir={isRTL ? 'rtl' : 'ltr'} style={{ minHeight: '100vh', background: 'var(--color-background)' }}>

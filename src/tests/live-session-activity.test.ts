@@ -65,7 +65,7 @@ async function getActivity(sessionId: string, playerId?: string) {
     `http://localhost:3000/api/live-sessions/${sessionId}/activity` +
     (playerId !== undefined ? `?playerId=${encodeURIComponent(playerId)}` : '')
   const req = mockRequest(url)
-  const res = await GET(req as Parameters<typeof GET>[0], { params: { id: sessionId } })
+  const res = await GET(req as Parameters<typeof GET>[0], { params: Promise.resolve({ id: sessionId }) })
   const data = await res.json().catch(() => ({}))
   return { status: res.status, data }
 }

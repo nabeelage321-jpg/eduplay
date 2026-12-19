@@ -1,13 +1,12 @@
 import { Metadata } from 'next'
-import dynamic from 'next/dynamic'
 import type { SupportedLocale } from '@/types'
 
 // Lazy-loaded like /prompt-to-game does: the editor only loads when
 // this page opens, so the first paint stays light.
-const SocialEditorClient = dynamic(() => import('@/components/creator/SocialEditorClient'), { ssr: false })
+import SocialEditorLazy from '@/components/creator/SocialEditorLazy'
 
 interface Props {
-  params: { locale: SupportedLocale }
+  params: Promise<{ locale: SupportedLocale }>
 }
 
 export const metadata: Metadata = {
@@ -25,12 +24,13 @@ export const metadata: Metadata = {
  * noindex, NOT in sitemap.xml. No draft is created or saved by
  * merely opening the page.
  */
-export default function SocialEditorPage({ params }: Props) {
+export default async function SocialEditorPage({ params: paramsPromise }: Props) {
+  const params = await paramsPromise
   const isRTL = params.locale === 'ur' || params.locale === 'ar'
   return (
     <div dir={isRTL ? 'rtl' : 'ltr'} style={{ minHeight: '100vh', background: 'var(--color-background)' }}>
       <div style={{ padding: '1.5rem 0.5rem' }}>
-        <SocialEditorClient locale={params.locale} />
+        <SocialEditorLazy locale={params.locale} />
       </div>
     </div>
   )

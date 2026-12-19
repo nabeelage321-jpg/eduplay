@@ -3,8 +3,8 @@ import GameNumberClient from './GameNumberClient'
 import type { SupportedLocale } from '@/types'
 
 interface Props {
-  params: { locale: SupportedLocale }
-  searchParams?: { number?: string | string[] }
+  params: Promise<{ locale: SupportedLocale }>
+  searchParams?: Promise<{ number?: string | string[] }>
 }
 
 export const metadata: Metadata = {
@@ -19,7 +19,9 @@ export const metadata: Metadata = {
 // makes their own new game from it (remix — the original never
 // changes), everyone else plays. A logged-in user can save the
 // number here and find the game later in Dashboard "My saved games".
-export default function GameNumberPage({ params, searchParams }: Props) {
+export default async function GameNumberPage({ params: paramsPromise, searchParams: searchParamsPromise }: Props) {
+  const params = await paramsPromise
+  const searchParams = await searchParamsPromise
   const raw = searchParams?.number
   const initialNumber = Array.isArray(raw) ? raw[0] : raw ?? ''
   return (

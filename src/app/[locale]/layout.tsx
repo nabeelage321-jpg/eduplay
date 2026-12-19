@@ -14,12 +14,13 @@ const locales: SupportedLocale[] = [
 
 interface RootLayoutProps {
   children: React.ReactNode
-  params: { locale: string }
+  params: Promise<{ locale: string }>
 }
 
 export async function generateMetadata({
-  params: { locale }
+  params: paramsPromise
 }: RootLayoutProps): Promise<Metadata> {
+  const { locale } = await paramsPromise
   const t = await getTranslations({ locale, namespace: 'seo' })
   return {
     // Every child title already carries the brand ("... | EduPlay" or
@@ -43,8 +44,9 @@ export async function generateMetadata({
 
 export default async function LocaleLayout({
   children,
-  params: { locale },
+  params: paramsPromise,
 }: RootLayoutProps) {
+  const { locale } = await paramsPromise
   if (!locales.includes(locale as SupportedLocale)) notFound()
   const messages = await getMessages()
   const direction = RTL_LOCALES.includes(locale as SupportedLocale) ? 'rtl' : 'ltr'

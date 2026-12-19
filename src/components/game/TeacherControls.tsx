@@ -1,3 +1,4 @@
+import type React from 'react'
 // src/components/game/TeacherControls.tsx
 
 'use client';
@@ -27,7 +28,7 @@ export default function TeacherControls({
   onKickPlayer,
   onEndGame,
   isLoading = false,
-}: TeacherControlsProps): JSX.Element {
+}: TeacherControlsProps): React.JSX.Element {
   const t = useTranslations('game');
 
   return (

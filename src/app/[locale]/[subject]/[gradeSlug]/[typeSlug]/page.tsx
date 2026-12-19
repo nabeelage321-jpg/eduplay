@@ -33,10 +33,11 @@ export const dynamicParams = true
 export const revalidate = 604800
 
 export async function generateMetadata({
-  params,
+  params: paramsPromise,
 }: {
-  params: { locale: string; subject: string; gradeSlug: string; typeSlug: string }
+  params: Promise<{ locale: string; subject: string; gradeSlug: string; typeSlug: string }>
 }): Promise<Metadata> {
+  const params = await paramsPromise
   const subject = SUBJECTS_SEED.find((s) => s.slug === params.subject)
   const grade = GRADES_SEED.find((g) => g.slug === params.gradeSlug)
   const actType = ACTIVITY_TYPES_SEED.find((t) => t.slug === params.typeSlug)
@@ -78,10 +79,11 @@ export async function generateMetadata({
 }
 
 export default async function SubjectGradeTypePage({
-  params,
+  params: paramsPromise,
 }: {
-  params: { locale: string; subject: string; gradeSlug: string; typeSlug: string }
+  params: Promise<{ locale: string; subject: string; gradeSlug: string; typeSlug: string }>
 }) {
+  const params = await paramsPromise
   const subject = SUBJECTS_SEED.find((s) => s.slug === params.subject)
   const grade = GRADES_SEED.find((g) => g.slug === params.gradeSlug)
   const actType = ACTIVITY_TYPES_SEED.find((t) => t.slug === params.typeSlug)

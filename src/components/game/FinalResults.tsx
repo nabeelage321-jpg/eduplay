@@ -1,3 +1,4 @@
+import type React from 'react'
 // src/components/game/FinalResults.tsx
 
 'use client';
@@ -24,7 +25,7 @@ export default function FinalResults({
   onReturnHome,
   onShareResults,
   onExportResults,
-}: FinalResultsProps): JSX.Element {
+}: FinalResultsProps): React.JSX.Element {
   const t = useTranslations('game');
 
   const durationMinutes = Math.floor(duration / 60000);

@@ -14,10 +14,11 @@ export const metadata: Metadata = {
 }
 
 interface TestPageProps {
-  params: { locale: string; id: string }
+  params: Promise<{ locale: string; id: string }>
 }
 
-export default function TestPage({ params }: TestPageProps) {
+export default async function TestPage({ params: paramsPromise }: TestPageProps) {
+  const params = await paramsPromise
   return (
     <div className="min-h-screen" style={{ background: 'var(--color-background)' }} role="main">
       <TestGameView gameId={params.id} locale={params.locale as SupportedLocale} />

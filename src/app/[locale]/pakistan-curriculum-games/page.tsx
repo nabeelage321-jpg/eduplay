@@ -42,10 +42,11 @@ const EMPTY_DESCRIPTION =
 // games exist, this page stays out of sitemap.xml until the owner
 // says otherwise.
 export async function generateMetadata({
-  params,
+  params: paramsPromise,
 }: {
-  params: { locale: string }
+  params: Promise<{ locale: string }>
 }): Promise<Metadata> {
+  const params = await paramsPromise
   const { activities, count } = await fetchPakistanCurriculumActivities()
   const openGraph = {
     title: HUB_TITLE_TAG,
@@ -76,10 +77,11 @@ export async function generateMetadata({
 // ─── Page ─────────────────────────────────────────────────────────────────────
 
 export default async function PakistanCurriculumGamesHubPage({
-  params,
+  params: paramsPromise,
 }: {
-  params: { locale: string }
+  params: Promise<{ locale: string }>
 }) {
+  const params = await paramsPromise
   const pageUrl = `${process.env.NEXT_PUBLIC_BASE_URL ?? 'https://eduplay-self.vercel.app'}/${params.locale}/pakistan-curriculum-games`
   const { activities, count } = await fetchPakistanCurriculumActivities()
   const pakistanCountry = getCurriculumCountry('PK')

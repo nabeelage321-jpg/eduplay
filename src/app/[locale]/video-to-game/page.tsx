@@ -1,13 +1,12 @@
 import { Metadata } from 'next'
-import dynamic from 'next/dynamic'
 import type { SupportedLocale } from '@/types'
 
 // Lazy-loaded like /create does: the video box only loads when this
 // page opens, so the first paint stays light.
-const VideoToGameClient = dynamic(() => import('@/components/creator/VideoToGameClient'), { ssr: false })
+import VideoToGameLazy from '@/components/creator/VideoToGameLazy'
 
 interface Props {
-  params: { locale: SupportedLocale }
+  params: Promise<{ locale: SupportedLocale }>
 }
 
 export const metadata: Metadata = {
@@ -28,12 +27,13 @@ export const metadata: Metadata = {
  * Tool page: noindex (like /make, /create, and /prompt-to-game),
  * NOT in sitemap.xml.
  */
-export default function VideoToGamePage({ params }: Props) {
+export default async function VideoToGamePage({ params: paramsPromise }: Props) {
+  const params = await paramsPromise
   const isRTL = params.locale === 'ur' || params.locale === 'ar'
   return (
     <div dir={isRTL ? 'rtl' : 'ltr'} style={{ minHeight: '100vh', background: 'var(--color-background)' }}>
       <div style={{ padding: '1.5rem 0.5rem' }}>
-        <VideoToGameClient locale={params.locale} />
+        <VideoToGameLazy locale={params.locale} />
       </div>
     </div>
   )

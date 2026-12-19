@@ -1,12 +1,13 @@
+import type React from 'react'
 // src/app/[locale]/join/page.tsx
 
 import type { Metadata } from 'next'
 import JoinGameScreen from '@/components/game/JoinGameScreen'
 
 interface JoinPageProps {
-  params: {
+  params: Promise<{
     locale: string
-  }
+  }>
 }
 
 export const metadata: Metadata = {
@@ -14,7 +15,8 @@ export const metadata: Metadata = {
   description: 'Join an EduPlay game with a room code',
 }
 
-export default function JoinPage({ params }: JoinPageProps): JSX.Element {
+export default async function JoinPage({ params: paramsPromise }: JoinPageProps): Promise<React.JSX.Element> {
+  const params = await paramsPromise
   const { locale } = params
 
   return (

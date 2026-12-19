@@ -85,10 +85,11 @@ async function getTeacherProfile(username: string): Promise<TeacherProfile | nul
 // ─── Metadata ─────────────────────────────────────────────────────────────────
 
 export async function generateMetadata({
-  params,
+  params: paramsPromise,
 }: {
-  params: { locale: string; username: string }
+  params: Promise<{ locale: string; username: string }>
 }): Promise<Metadata> {
+  const params = await paramsPromise
   const teacher = await getTeacherProfile(params.username)
   if (!teacher) return {}
 
@@ -104,10 +105,11 @@ export async function generateMetadata({
 // ─── Page ─────────────────────────────────────────────────────────────────────
 
 export default async function TeacherProfilePage({
-  params,
+  params: paramsPromise,
 }: {
-  params: { locale: string; username: string }
+  params: Promise<{ locale: string; username: string }>
 }) {
+  const params = await paramsPromise
   const teacher = await getTeacherProfile(params.username)
   if (!teacher) notFound()
 

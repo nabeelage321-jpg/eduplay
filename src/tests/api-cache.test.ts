@@ -174,7 +174,7 @@ describe('CDN cache headers — deliberately NOT cached', () => {
   it('GET /api/activities/[id] (audience-checked) sends no cache header', async () => {
     const { GET } = await import('@/app/api/activities/[id]/route')
     const res = await GET(req('http://localhost:3000/api/activities/act-1'), {
-      params: { id: 'act-1' },
+      params: Promise.resolve({ id: 'act-1' }),
     })
     expect(res.status).toBe(200)
     expectUncached(res)
@@ -193,7 +193,7 @@ describe('CDN cache headers — deliberately NOT cached', () => {
   it('GET /api/live-sessions/[id]/activity (session-scoped) sends no cache header', async () => {
     const { GET } = await import('@/app/api/live-sessions/[id]/activity/route')
     const res = await GET(req('http://localhost:3000/api/live-sessions/sess-1/activity'), {
-      params: { id: 'sess-1' },
+      params: Promise.resolve({ id: 'sess-1' }),
     })
     expect(res.status).toBe(200)
     expectUncached(res)

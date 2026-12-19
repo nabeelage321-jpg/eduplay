@@ -11,8 +11,9 @@ import type { PlayerScore } from '@/lib/game/modes/types';
  */
 export async function GET(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params: paramsPromise }: { params: Promise<{ id: string }> }
 ): Promise<NextResponse> {
+  const params = await paramsPromise
   try {
     const { id } = params;
     const searchParams = request.nextUrl.searchParams;

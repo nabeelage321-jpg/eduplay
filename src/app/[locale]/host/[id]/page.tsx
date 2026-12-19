@@ -1,3 +1,4 @@
+import type React from 'react'
 // src/app/[locale]/host/[id]/page.tsx
 
 import { notFound } from 'next/navigation'
@@ -6,10 +7,10 @@ import GameTeacherScreen from '@/components/game/GameTeacherScreen'
 import type { Activity } from '@/types'
 
 interface HostPageProps {
-  params: {
+  params: Promise<{
     locale: string
     id: string
-  }
+  }>
 }
 
 export const metadata: Metadata = {
@@ -33,7 +34,8 @@ const mockActivity: Activity = {
   updated_at: new Date().toISOString(),
 }
 
-export default function HostPage({ params }: HostPageProps): JSX.Element {
+export default async function HostPage({ params: paramsPromise }: HostPageProps): Promise<React.JSX.Element> {
+  const params = await paramsPromise
   const { id, locale } = params
 
   // Validate activity ID format

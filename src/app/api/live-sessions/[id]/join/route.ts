@@ -9,8 +9,9 @@ import { createServerClient } from '@/lib/supabase/server'
  */
 export async function POST(
   request: NextRequest,
-  { params }: { params: { id: string } },
+  { params: paramsPromise }: { params: Promise<{ id: string }> },
 ) {
+  const params = await paramsPromise
   try {
     const body = await request.json().catch(() => ({}))
     const nickname = String(body.nickname ?? '').trim().slice(0, 20)

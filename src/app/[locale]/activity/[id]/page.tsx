@@ -198,10 +198,11 @@ const getActivity = cache(async (id: string, locale: string): Promise<ActivityDa
 // ─── Metadata ─────────────────────────────────────────────────────────────────
 
 export async function generateMetadata({
-  params,
+  params: paramsPromise,
 }: {
-  params: { locale: string; id: string }
+  params: Promise<{ locale: string; id: string }>
 }): Promise<Metadata> {
+  const params = await paramsPromise
   const activity = await getActivity(params.id, params.locale)
   if (!activity) return {}
 
@@ -220,10 +221,11 @@ export async function generateMetadata({
 // ─── Page ─────────────────────────────────────────────────────────────────────
 
 export default async function ActivityPage({
-  params,
+  params: paramsPromise,
 }: {
-  params: { locale: string; id: string }
+  params: Promise<{ locale: string; id: string }>
 }) {
+  const params = await paramsPromise
   const activity = await getActivity(params.id, params.locale)
   if (!activity) notFound()
 

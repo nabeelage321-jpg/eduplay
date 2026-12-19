@@ -26,8 +26,9 @@ function sanitize(str: unknown): string {
 // game still serves, a private game still refuses.
 export async function GET(
   _req: NextRequest,
-  { params }: { params: { id: string } }
+  { params: paramsPromise }: { params: Promise<{ id: string }> }
 ) {
+  const params = await paramsPromise
   try {
     const supabase = createServerClient()
     const { data: activity, error } = await supabase
@@ -70,8 +71,9 @@ export async function GET(
 // PUT /api/activities/[id] — update (owner only)
 export async function PUT(
   req: NextRequest,
-  { params }: { params: { id: string } }
+  { params: paramsPromise }: { params: Promise<{ id: string }> }
 ) {
+  const params = await paramsPromise
   try {
     // CREATE-SAVE FIX 2026-10-30: NextAuth session, not
     // supabase.auth.getUser() on the token-less service-role client.
@@ -274,8 +276,9 @@ export async function PUT(
 // DELETE /api/activities/[id] — delete (owner only)
 export async function DELETE(
   _req: NextRequest,
-  { params }: { params: { id: string } }
+  { params: paramsPromise }: { params: Promise<{ id: string }> }
 ) {
+  const params = await paramsPromise
   try {
     // CREATE-SAVE FIX 2026-10-30: NextAuth session, not
     // supabase.auth.getUser() on the token-less service-role client.

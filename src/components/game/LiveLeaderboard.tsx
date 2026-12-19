@@ -1,3 +1,4 @@
+import type React from 'react'
 // src/components/game/LiveLeaderboard.tsx
 
 'use client';
@@ -19,7 +20,7 @@ export default function LiveLeaderboard({
   maxDisplay = 10,
   showAccuracy = true,
   compact = false,
-}: LiveLeaderboardProps): JSX.Element {
+}: LiveLeaderboardProps): React.JSX.Element {
   const t = useTranslations('game');
   const [displayedPlayers, setDisplayedPlayers] = useState<PlayerScore[]>([]);
   const [prevScores, setPrevScores] = useState<Map<string, number>>(new Map());

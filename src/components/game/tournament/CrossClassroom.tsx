@@ -1,3 +1,4 @@
+import type React from 'react'
 // src/components/game/tournament/CrossClassroom.tsx
 
 'use client';
@@ -22,7 +23,7 @@ export default function CrossClassroom({
   classrooms,
   onStartTournament,
   isLoading = false,
-}: CrossClassroomProps): JSX.Element {
+}: CrossClassroomProps): React.JSX.Element {
   const t = useTranslations('game');
   const allReady = classrooms.every((c) => c.ready);
   const totalPlayers = classrooms.reduce((sum, c) => sum + c.playerCount, 0);

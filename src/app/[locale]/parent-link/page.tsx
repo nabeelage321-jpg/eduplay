@@ -11,11 +11,13 @@ export const metadata: Metadata = {
 }
 
 interface ParentLinkPageProps {
-  params: { locale: string }
-  searchParams: Record<string, string | string[] | undefined>
+  params: Promise<{ locale: string }>
+  searchParams: Promise<Record<string, string | string[] | undefined>>
 }
 
-export default function ParentLinkPage({ params, searchParams }: ParentLinkPageProps) {
+export default async function ParentLinkPage({ params: paramsPromise, searchParams: searchParamsPromise }: ParentLinkPageProps) {
+  const params = await paramsPromise
+  const searchParams = await searchParamsPromise
   const raw = searchParams.code
   const code = typeof raw === 'string' ? raw : ''
   return (

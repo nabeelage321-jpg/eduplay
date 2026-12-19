@@ -12,11 +12,13 @@ export const metadata: Metadata = {
 }
 
 interface ChallengePageProps {
-  params: { locale: string }
-  searchParams: Record<string, string | string[] | undefined>
+  params: Promise<{ locale: string }>
+  searchParams: Promise<Record<string, string | string[] | undefined>>
 }
 
-export default function ChallengePage({ params, searchParams }: ChallengePageProps) {
+export default async function ChallengePage({ params: paramsPromise, searchParams: searchParamsPromise }: ChallengePageProps) {
+  const params = await paramsPromise
+  const searchParams = await searchParamsPromise
   const challenge = parseChallengeParams(searchParams)
   return (
     <div className="min-h-screen" style={{ background: 'var(--color-background)' }} role="main">

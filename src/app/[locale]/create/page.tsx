@@ -8,8 +8,8 @@ import { canAddImages } from '@/lib/image-approval'
 import type { SupportedLocale } from '@/types'
 
 interface Props {
-  params: { locale: SupportedLocale }
-  searchParams?: { type?: string | string[]; country?: string | string[]; subject?: string | string[]; edit?: string | string[] }
+  params: Promise<{ locale: SupportedLocale }>
+  searchParams?: Promise<{ type?: string | string[]; country?: string | string[]; subject?: string | string[]; edit?: string | string[] }>
 }
 
 export const metadata: Metadata = {
@@ -18,7 +18,9 @@ export const metadata: Metadata = {
   robots: { index: false },
 }
 
-export default async function CreatePage({ params, searchParams }: Props) {
+export default async function CreatePage({ params: paramsPromise, searchParams: searchParamsPromise }: Props) {
+  const params = await paramsPromise
+  const searchParams = await searchParamsPromise
   const isRTL = params.locale === 'ur' || params.locale === 'ar'
   // IMAGE APPROVAL (batch 1, 2026-11-07): the server resolves the
   // role — the client never decides who may add pictures. Signed

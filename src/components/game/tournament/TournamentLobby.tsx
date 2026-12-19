@@ -1,3 +1,4 @@
+import type React from 'react'
 // src/components/game/tournament/TournamentLobby.tsx
 
 'use client';
@@ -22,7 +23,7 @@ export default function TournamentLobby({
   onStart,
   onCancel,
   isLoading = false,
-}: TournamentLobbyProps): JSX.Element {
+}: TournamentLobbyProps): React.JSX.Element {
   const t = useTranslations('game');
   const canStart = registeredPlayers.length >= 2 && registeredPlayers.length % 2 === 0;
 

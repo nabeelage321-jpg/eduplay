@@ -1,13 +1,12 @@
 import { Metadata } from 'next'
-import dynamic from 'next/dynamic'
 import type { SupportedLocale } from '@/types'
 
 // Lazy-loaded like /create does: the prompt box only loads when this
 // page opens, so the first paint stays light.
-const PromptPageClient = dynamic(() => import('@/components/creator/PromptPageClient'), { ssr: false })
+import PromptPageLazy from '@/components/creator/PromptPageLazy'
 
 interface Props {
-  params: { locale: SupportedLocale }
+  params: Promise<{ locale: SupportedLocale }>
 }
 
 export const metadata: Metadata = {
@@ -50,12 +49,13 @@ export const metadata: Metadata = {
  * content. No draft is created or saved by merely opening the page.
  * Tool page: noindex (like /make and /create), NOT in sitemap.xml.
  */
-export default function PromptToGamePage({ params }: Props) {
+export default async function PromptToGamePage({ params: paramsPromise }: Props) {
+  const params = await paramsPromise
   const isRTL = params.locale === 'ur' || params.locale === 'ar'
   return (
     <div dir={isRTL ? 'rtl' : 'ltr'} style={{ minHeight: '100vh', background: 'var(--color-background)' }}>
       <div style={{ padding: '1.5rem 0.5rem' }}>
-        <PromptPageClient locale={params.locale} />
+        <PromptPageLazy locale={params.locale} />
       </div>
     </div>
   )

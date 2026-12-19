@@ -13,7 +13,8 @@ export const metadata: Metadata = {
   robots: { index: false },
 }
 
-export default async function ImageReviewsPage({ params }: { params: { locale: SupportedLocale } }) {
+export default async function ImageReviewsPage({ params: paramsPromise }: { params: Promise<{ locale: SupportedLocale }> }) {
+  const params = await paramsPromise
   const isRTL = params.locale === 'ur' || params.locale === 'ar'
   let allowed = false
   try {

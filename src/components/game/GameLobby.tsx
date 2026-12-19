@@ -1,3 +1,4 @@
+import type React from 'react'
 // src/components/game/GameLobby.tsx
 
 'use client';
@@ -26,7 +27,7 @@ export default function GameLobby({
   onCancel,
   isLoading = false,
   minPlayers = 1,
-}: GameLobbyProps): JSX.Element {
+}: GameLobbyProps): React.JSX.Element {
   const t = useTranslations('game');
   const [countdown, setCountdown] = useState<number | null>(null);
 

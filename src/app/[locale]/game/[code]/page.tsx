@@ -1,3 +1,4 @@
+import type React from 'react'
 // src/app/[locale]/game/[code]/page.tsx
 
 import { notFound } from 'next/navigation'
@@ -6,10 +7,10 @@ import GamePlayerScreen from '@/components/game/GamePlayerScreen'
 import type { Activity } from '@/types'
 
 interface GamePageProps {
-  params: {
+  params: Promise<{
     locale: string
     code: string
-  }
+  }>
 }
 
 export const metadata: Metadata = {
@@ -33,7 +34,8 @@ const mockActivity: Activity = {
   updated_at: new Date().toISOString(),
 }
 
-export default function GamePage({ params }: GamePageProps): JSX.Element {
+export default async function GamePage({ params: paramsPromise }: GamePageProps): Promise<React.JSX.Element> {
+  const params = await paramsPromise
   const { code, locale } = params
 
   // Validate room code format

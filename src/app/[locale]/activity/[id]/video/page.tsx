@@ -11,6 +11,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 }
 
-export default function VideoModePage({ params }: { params: { locale: string; id: string } }) {
+export default async function VideoModePage({ params: paramsPromise }: { params: Promise<{ locale: string; id: string }> }) {
+  const params = await paramsPromise
   return <VideoModeClient locale={params.locale} id={params.id} />
 }

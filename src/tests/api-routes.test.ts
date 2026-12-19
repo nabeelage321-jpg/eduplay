@@ -184,7 +184,7 @@ describe('GET /api/activities/[id]', () => {
   it('returns single activity', async () => {
     const { GET } = await import('@/app/api/activities/[id]/route')
     const req = mockRequest('GET', 'http://localhost:3000/api/activities/act-1')
-    const res = await GET(req as Parameters<typeof GET>[0], { params: { id: 'act-1' } })
+    const res = await GET(req as Parameters<typeof GET>[0], { params: Promise.resolve({ id: 'act-1' }) })
     expect(res.status).toBe(200)
     const data = await res.json()
     expect(data).toHaveProperty('activity')
@@ -197,7 +197,7 @@ describe('PUT /api/activities/[id]', () => {
     const req = mockRequest('PUT', 'http://localhost:3000/api/activities/act-1', {
       title: 'Updated Title',
     })
-    const res = await PUT(req as Parameters<typeof PUT>[0], { params: { id: 'act-1' } })
+    const res = await PUT(req as Parameters<typeof PUT>[0], { params: Promise.resolve({ id: 'act-1' }) })
     expect(res.status).toBe(200)
   })
 })
@@ -206,7 +206,7 @@ describe('DELETE /api/activities/[id]', () => {
   it('deletes activity when owner', async () => {
     const { DELETE } = await import('@/app/api/activities/[id]/route')
     const req = mockRequest('DELETE', 'http://localhost:3000/api/activities/act-1')
-    const res = await DELETE(req as Parameters<typeof DELETE>[0], { params: { id: 'act-1' } })
+    const res = await DELETE(req as Parameters<typeof DELETE>[0], { params: Promise.resolve({ id: 'act-1' }) })
     expect(res.status).toBe(200)
     const data = await res.json()
     expect(data.success).toBe(true)
@@ -217,7 +217,7 @@ describe('POST /api/activities/[id]/play', () => {
   it('increments play count', async () => {
     const { POST } = await import('@/app/api/activities/[id]/play/route')
     const req = mockRequest('POST', 'http://localhost:3000/api/activities/act-1/play')
-    const res = await POST(req as Parameters<typeof POST>[0], { params: { id: 'act-1' } })
+    const res = await POST(req as Parameters<typeof POST>[0], { params: Promise.resolve({ id: 'act-1' }) })
     expect(res.status).toBe(200)
     const data = await res.json()
     expect(data.success).toBe(true)

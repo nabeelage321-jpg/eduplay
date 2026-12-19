@@ -20,8 +20,9 @@ const ASSIGNABLE_ROLES = ['teacher', 'student', 'parent'] as const
 
 export async function POST(
   req: NextRequest,
-  { params }: { params: { id: string } },
+  { params: paramsPromise }: { params: Promise<{ id: string }> },
 ) {
+  const params = await paramsPromise
   try {
     const sessionUser = await resolveSessionUser()
     if (!sessionUser) {

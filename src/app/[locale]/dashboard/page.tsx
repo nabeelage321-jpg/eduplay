@@ -13,7 +13,7 @@ import MyLiveRooms from '@/components/dashboard/MyLiveRooms'
 import type { SupportedLocale } from '@/types'
 
 interface Props {
-  params: { locale: SupportedLocale }
+  params: Promise<{ locale: SupportedLocale }>
 }
 
 export const metadata: Metadata = {
@@ -45,7 +45,8 @@ interface MyActivity {
 //     nothing. Same for a missing public.users row (migration 004).
 //   * Programme games (teacher_id NULL) never appear here: they belong to
 //     no user, and the PUT/DELETE ownership check protects them.
-export default async function DashboardPage({ params }: Props) {
+export default async function DashboardPage({ params: paramsPromise }: Props) {
+  const params = await paramsPromise
   const locale = params.locale
   const sessionUser = await resolveSessionUser()
   if (!sessionUser) {

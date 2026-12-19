@@ -12,7 +12,8 @@ export const metadata: Metadata = {
 
 // googleConfigured is a boolean computed server-side from env presence
 // only — no secret value is ever passed to the client component.
-export default function SignupPage({ params }: { params: { locale: SupportedLocale } }) {
+export default async function SignupPage({ params: paramsPromise }: { params: Promise<{ locale: SupportedLocale }> }) {
+  const params = await paramsPromise
   return (
     <Suspense>
       <AuthForm mode="signup" locale={params.locale} googleConfigured={isGoogleConfigured} />

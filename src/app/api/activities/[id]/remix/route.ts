@@ -25,8 +25,9 @@ function sanitize(str: unknown): string {
 
 export async function POST(
   _req: NextRequest,
-  { params }: { params: { id: string } },
+  { params: paramsPromise }: { params: Promise<{ id: string }> },
 ) {
+  const params = await paramsPromise
   try {
     const sessionUser = await resolveSessionUser()
     if (!sessionUser) {

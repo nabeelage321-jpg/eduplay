@@ -25,10 +25,11 @@ export const revalidate = 604800
 // ─── Metadata ─────────────────────────────────────────────────────────────────
 
 export async function generateMetadata({
-  params,
+  params: paramsPromise,
 }: {
-  params: { locale: string; type: string }
+  params: Promise<{ locale: string; type: string }>
 }): Promise<Metadata> {
+  const params = await paramsPromise
   const actType = ACTIVITY_TYPES_SEED.find((t) => t.slug === params.type)
   if (!actType) return {}
 
@@ -65,10 +66,11 @@ export async function generateMetadata({
 // ─── Page ─────────────────────────────────────────────────────────────────────
 
 export default async function ActivityTypeHubPage({
-  params,
+  params: paramsPromise,
 }: {
-  params: { locale: string; type: string }
+  params: Promise<{ locale: string; type: string }>
 }) {
+  const params = await paramsPromise
   const actType = ACTIVITY_TYPES_SEED.find((t) => t.slug === params.type)
   if (!actType) notFound()
 

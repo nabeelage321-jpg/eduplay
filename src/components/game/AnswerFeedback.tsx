@@ -1,3 +1,4 @@
+import type React from 'react'
 // src/components/game/AnswerFeedback.tsx
 
 'use client';
@@ -22,7 +23,7 @@ export default function AnswerFeedback({
   totalScore,
   onComplete,
   duration = 2000,
-}: AnswerFeedbackProps): JSX.Element {
+}: AnswerFeedbackProps): React.JSX.Element {
   const t = useTranslations('game');
 
   useEffect(() => {

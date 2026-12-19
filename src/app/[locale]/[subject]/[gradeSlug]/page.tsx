@@ -28,10 +28,11 @@ export const dynamic = 'force-dynamic'
 // ─── Metadata ─────────────────────────────────────────────────────────────────
 
 export async function generateMetadata({
-  params,
+  params: paramsPromise,
 }: {
-  params: { locale: string; subject: string; gradeSlug: string }
+  params: Promise<{ locale: string; subject: string; gradeSlug: string }>
 }): Promise<Metadata> {
+  const params = await paramsPromise
   const typeSlug = params.gradeSlug
   const subject = SUBJECTS_SEED.find((s) => s.slug === params.subject)
   const actType = ACTIVITY_TYPES_SEED.find((t) => t.slug === typeSlug)
@@ -71,10 +72,11 @@ export async function generateMetadata({
 // ─── Page ─────────────────────────────────────────────────────────────────────
 
 export default async function SubjectTypePage({
-  params,
+  params: paramsPromise,
 }: {
-  params: { locale: string; subject: string; gradeSlug: string }
+  params: Promise<{ locale: string; subject: string; gradeSlug: string }>
 }) {
+  const params = await paramsPromise
   const typeSlug = params.gradeSlug
   const subject = SUBJECTS_SEED.find((s) => s.slug === params.subject)
   const actType = ACTIVITY_TYPES_SEED.find((t) => t.slug === typeSlug)

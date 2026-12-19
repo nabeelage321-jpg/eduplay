@@ -39,7 +39,7 @@ vi.mock('framer-motion', async () => {
             ref: React.Ref<HTMLElement>
           ) => {
             const element = React.createElement(
-              prop as keyof JSX.IntrinsicElements,
+              prop as keyof React.JSX.IntrinsicElements,
               { ...(props as React.HTMLAttributes<HTMLElement>), ref },
               children
             )

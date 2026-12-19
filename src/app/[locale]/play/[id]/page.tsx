@@ -39,10 +39,10 @@ interface Activity {
 }
 
 interface PageProps {
-  params: {
+  params: Promise<{
     locale: string
     id: string
-  }
+  }>
 }
 
 async function getActivity(id: string): Promise<Activity | null> {
@@ -77,7 +77,8 @@ async function getActivity(id: string): Promise<Activity | null> {
   }
 }
 
-export default async function PlayPage({ params }: PageProps) {
+export default async function PlayPage({ params: paramsPromise }: PageProps) {
+  const params = await paramsPromise
   const activity = await getActivity(params.id)
 
   if (!activity) {

@@ -36,10 +36,11 @@ import { TILES, TILE_INK, SUBJECT_TILE_COLOURS } from '@/components/home/v0/tile
 import { getTypePill } from '@/lib/type-colour'
 
 interface HomePageProps {
-  params: { locale: string }
+  params: Promise<{ locale: string }>
 }
 
-export async function generateMetadata({ params }: HomePageProps): Promise<Metadata> {
+export async function generateMetadata({ params: paramsPromise }: HomePageProps): Promise<Metadata> {
+  const params = await paramsPromise
   const t = await getTranslations({ locale: params.locale, namespace: 'seo' })
   const base = getBaseUrl()
   return {
@@ -151,7 +152,8 @@ const CURRICULUM_EXTRAS = [
   { title: 'Right-to-left', body: 'Urdu and Arabic read and play right to left.', Icon: Globe2, tile: TILES[4] },
 ] as const
 
-export default async function HomePage({ params }: HomePageProps) {
+export default async function HomePage({ params: paramsPromise }: HomePageProps) {
+  const params = await paramsPromise
   const t = await getTranslations({ locale: params.locale, namespace: 'home' })
   const { games, total } = await fetchHomeGames()
   const isRTL = params.locale === 'ur' || params.locale === 'ar'

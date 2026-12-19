@@ -200,10 +200,11 @@ const FAQ: Array<{ q: string; a: string }> = [
 // FAQ) — not a thin page. NOT added to sitemap.xml (sitemap inclusion
 // is a separate decision); sitemap type list untouched (stays 23).
 export async function generateMetadata({
-  params,
+  params: paramsPromise,
 }: {
-  params: { locale: string }
+  params: Promise<{ locale: string }>
 }): Promise<Metadata> {
+  const params = await paramsPromise
   return {
     title: PAGE_TITLE_TAG,
     description: PAGE_DESCRIPTION,
@@ -216,10 +217,11 @@ export async function generateMetadata({
 // ─── Page ─────────────────────────────────────────────────────────────────────
 
 export default async function EducaplayAlternativePage({
-  params,
+  params: paramsPromise,
 }: {
-  params: { locale: string }
+  params: Promise<{ locale: string }>
 }) {
+  const params = await paramsPromise
   const pageUrl = `${process.env.NEXT_PUBLIC_BASE_URL ?? 'https://eduplay-self.vercel.app'}/${params.locale}/educaplay-alternative`
   const { count } = await fetchFreeEducationalGamesActivities()
   const eduplayGameCount = count > 0 ? count.toLocaleString() : VERIFIED_GAME_COUNT

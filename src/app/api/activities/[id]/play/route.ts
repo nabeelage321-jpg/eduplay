@@ -4,8 +4,9 @@ import { createServerClient } from '@/lib/supabase/server'
 // POST /api/activities/[id]/play — increment play count
 export async function POST(
   _req: NextRequest,
-  { params }: { params: { id: string } }
+  { params: paramsPromise }: { params: Promise<{ id: string }> }
 ) {
+  const params = await paramsPromise
   try {
     const supabase = createServerClient()
 

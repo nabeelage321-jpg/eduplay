@@ -66,8 +66,9 @@ async function readCreatorIsStudent(supabase: ReturnType<typeof createServerClie
 
 export async function GET(
   _req: NextRequest,
-  { params }: { params: { id: string } },
+  { params: paramsPromise }: { params: Promise<{ id: string }> },
 ) {
+  const params = await paramsPromise
   try {
     const supabase = createServerClient()
     const game = await readGame(supabase, params.id)
@@ -104,8 +105,9 @@ export async function GET(
 
 export async function POST(
   req: NextRequest,
-  { params }: { params: { id: string } },
+  { params: paramsPromise }: { params: Promise<{ id: string }> },
 ) {
+  const params = await paramsPromise
   try {
     const body = await req.json().catch(() => ({}))
     const nickname = normalizeTesterNickname(body.nickname)

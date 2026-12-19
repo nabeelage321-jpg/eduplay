@@ -11,7 +11,9 @@ export const metadata: Metadata = {
 // here with ?mode=host|join&code=XXXXXX. These are initial state
 // only — no params means exactly the old behaviour (host mode, empty
 // code). No session logic changes here.
-export default function LivePage({ params, searchParams }: { params: { locale: string }; searchParams?: { mode?: string | string[]; code?: string | string[] } }) {
+export default async function LivePage({ params: paramsPromise, searchParams: searchParamsPromise }: { params: Promise<{ locale: string }>; searchParams?: Promise<{ mode?: string | string[]; code?: string | string[] }> }) {
+  const params = await paramsPromise
+  const searchParams = await searchParamsPromise
   const isRTL = params.locale === 'ur' || params.locale === 'ar'
   return (
     <div dir={isRTL ? 'rtl' : 'ltr'} style={{ minHeight: '100vh', background: 'var(--color-background)' }}>

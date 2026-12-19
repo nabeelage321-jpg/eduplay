@@ -30,10 +30,11 @@ export const revalidate = 604800
 // ─── Metadata ─────────────────────────────────────────────────────────────────
 
 export async function generateMetadata({
-  params,
+  params: paramsPromise,
 }: {
-  params: { locale: string; board: string; grade: string }
+  params: Promise<{ locale: string; board: string; grade: string }>
 }): Promise<Metadata> {
+  const params = await paramsPromise
   const curriculum = CURRICULA_SEED.find((c) => c.slug === params.board)
   const grade = GRADES_SEED.find((g) => g.slug === params.grade)
   if (!curriculum || !grade) return {}
@@ -52,10 +53,11 @@ export async function generateMetadata({
 // ─── Page ─────────────────────────────────────────────────────────────────────
 
 export default async function CurriculumPage({
-  params,
+  params: paramsPromise,
 }: {
-  params: { locale: string; board: string; grade: string }
+  params: Promise<{ locale: string; board: string; grade: string }>
 }) {
+  const params = await paramsPromise
   const curriculum = CURRICULA_SEED.find((c) => c.slug === params.board)
   const grade = GRADES_SEED.find((g) => g.slug === params.grade)
   if (!curriculum || !grade) notFound()

@@ -24,10 +24,11 @@ export const revalidate = 604800
 // ─── Metadata ─────────────────────────────────────────────────────────────────
 
 export async function generateMetadata({
-  params,
+  params: paramsPromise,
 }: {
-  params: { locale: string; topic: string }
+  params: Promise<{ locale: string; topic: string }>
 }): Promise<Metadata> {
+  const params = await paramsPromise
   const topic = TOPICS_SEED.find((t) => t.slug === params.topic)
   if (!topic) return {}
 
@@ -51,10 +52,11 @@ export async function generateMetadata({
 // ─── Page ─────────────────────────────────────────────────────────────────────
 
 export default async function TopicPage({
-  params,
+  params: paramsPromise,
 }: {
-  params: { locale: string; topic: string }
+  params: Promise<{ locale: string; topic: string }>
 }) {
+  const params = await paramsPromise
   const topic = TOPICS_SEED.find((t) => t.slug === params.topic)
   if (!topic) notFound()
 
