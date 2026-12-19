@@ -157,6 +157,40 @@ export default async function PlayGamesPage({ params: paramsPromise }: { params:
         >
           <PlayGamesClient locale={params.locale} />
         </Suspense>
+
+        {/* Free classroom wheel tools (2026-12-19) — internal links so
+            the standalone tool pages are discoverable; they stay out
+            of sitemap.xml by site policy. */}
+        <nav
+          aria-label="Free classroom wheel tools"
+          style={{ textAlign: 'center', marginTop: '2.5rem' }}
+        >
+          <p style={{ fontWeight: 600, marginBottom: '0.75rem' }}>
+            Free classroom wheels — spin to pick
+          </p>
+          <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'center', flexWrap: 'wrap' }}>
+            {[
+              { slug: 'color-wheel-spinner', label: '🎨 Color wheel spinner' },
+              { slug: 'country-wheel', label: '🌍 Country wheel' },
+              { slug: 'random-name-picker', label: '🎡 Random name picker' },
+            ].map((t) => (
+              <a
+                key={t.slug}
+                href={`/${params.locale}/tools/${t.slug}`}
+                style={{
+                  padding: '0.7rem 1.4rem',
+                  borderRadius: '999px',
+                  border: '2px solid var(--color-border, #ddd)',
+                  textDecoration: 'none',
+                  color: 'var(--color-text-primary)',
+                  fontWeight: 600,
+                }}
+              >
+                {t.label}
+              </a>
+            ))}
+          </div>
+        </nav>
       </main>
     </>
   )
