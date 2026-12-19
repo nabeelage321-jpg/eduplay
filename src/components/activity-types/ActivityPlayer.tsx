@@ -79,6 +79,7 @@ const ACTIVITY_COMPONENTS: Record<string, PlayerComponent> = {
   'bomb-maze':           lazy(() => import('./BombMazeActivity')),
   'hidden-hunt':         lazy(() => import('./HiddenHuntActivity')),
   'flipper-ball':        lazy(() => import('./FlipperBallActivity')),
+  'frog-jump':           lazy(() => import('./FrogJumpActivity')),
 }
 
 interface ActivityPlayerProps {

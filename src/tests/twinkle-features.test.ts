@@ -6,7 +6,7 @@ import { HELPER_FEATURES, HELPER_OPEN_EVENT, MASCOT_GREETING } from '@/lib/masco
 // against src/app/[locale]/... — each target has a real page.tsx.
 // The wheel is a homepage section (anchor #spin-the-wheel); the
 // chapter box lives at the top of /create. The only number allowed
-// anywhere is 65, the real game-type count.
+// anywhere is 66, the real game-type count.
 const VERIFIED_PATHS = new Set([
   '/play-games',
   '/#spin-the-wheel',
@@ -47,11 +47,11 @@ describe('twinkle features panel', () => {
     expect(chapter?.path).toBe('/create')
   })
 
-  it('the only number anywhere is the real 65 game types', () => {
+  it('the only number anywhere is the real 66 game types', () => {
     for (const f of HELPER_FEATURES) {
       const digits = f.line.match(/\d+/g) ?? []
       if (f.title === 'Play Games') {
-        expect(digits).toEqual(['65'])
+        expect(digits).toEqual(['66'])
       } else {
         expect(digits).toEqual([])
       }

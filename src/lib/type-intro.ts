@@ -612,6 +612,14 @@ const RULES: Record<string, TypeIntroRules> = {
     timer: 'No timer — take your time to line up the right target.',
     lives: 'You have 3 lives — spending all 3 balls in a round without hitting the right target costs 1 life and ends the round. The first drain in every round is saved for free.',
   }),
+  'frog-jump': rules({
+    howTo: 'The frog waits on its start pad, and three lily pads float ahead, each carrying an answer. Read the question — for example, “2+6 = ?” — and tap the pad that says 8. The frog hops across the pond and collects a star.',
+    scoring: 'A correct landing earns 10 points and 1 star — one crossing per round, so 10 points a round at most and the game is scored out of 100. Your best score is kept on this device only.',
+    objective: 'Cross every pond and collect every star without running out of lives.',
+    controls: 'Tap (or click) a lily pad to hop, press 1, 2, or 3, or use the arrow keys — left, down, and right. One tap is all it takes: no steering and no timing. The big buttons under the pond work too.',
+    timer: 'No timer — take your time to read the question before you hop.',
+    lives: 'You have 3 lives — landing on a wrong pad sinks it with a gentle splash and costs 1 life, but the frog hops back and the round goes on. The sleepy crocodile only says hello; it never bites.',
+  }),
 }
 
 export interface TypeIntro {

@@ -145,6 +145,7 @@ export const NOT_PRINTABLE_WORKSHEET_REASONS: Record<string, string> = {
   'bomb-maze': 'This game needs its maze, answer stars, golden goal, and sleepy bombs, so it cannot be printed as a text worksheet yet.',
   'hidden-hunt': 'This game needs its park clearing, hiding places, and peeking, so it cannot be printed as a text worksheet yet.',
   'flipper-ball': 'This game needs its flippers, bouncing ball, and targets, so it cannot be printed as a text worksheet yet.',
+  'frog-jump': 'This game needs its pond, lily pads, and hopping frog, so it cannot be printed as a text worksheet yet.',
 }
 
 export function isPrintableWorksheetType(slug: string | undefined | null): boolean {

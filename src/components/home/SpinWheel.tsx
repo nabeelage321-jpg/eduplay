@@ -21,8 +21,8 @@ import {
  * the SAME button becomes "Play {type}" and opens that type's hub
  * page. No separate Play button, no Spin Again button.
  *
- * The wheel has one segment per game type (65). A spin picks ONLY a
- * game type — one of the 65 segments, uniform random. It NEVER picks
+ * The wheel has one segment per game type (66). A spin picks ONLY a
+ * game type — one of the 66 segments, uniform random. It NEVER picks
  * a specific subject/grade game: the subject/grade is the kid's own
  * choice (owner correction 2026-11-08 11:30 PKT — the wheel had
  * landed on "Islamiyat Grade 3 Typing Race" and he does not want
@@ -122,7 +122,7 @@ export default function SpinWheel({ locale }: { locale: string }) {
         🎡 Spin the Wheel and Play
       </h2>
       <p style={{ margin: '0.75rem auto 0', maxWidth: '36rem', fontSize: '1.125rem', fontWeight: 600, lineHeight: 1.6, color: 'var(--color-text-secondary)' }}>
-        Tap the button — the wheel can land on any of the 65 games. Then tap Play and pick your own game of that type!
+        Tap the button — the wheel can land on any of the 66 games. Then tap Play and pick your own game of that type!
       </p>
 
       {/* Sound toggle — same device setting as the games, default ON. */}

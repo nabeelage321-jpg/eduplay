@@ -872,6 +872,19 @@ export const ACTIVITY_TYPES_SEED: ActivityTypeSeed[] = [
     name_fr: 'Flipper Ball',
     description_en: 'Work the flippers and bat the ball into the target with the right answer',
   },
+  {
+    slug: 'frog-jump',
+    icon: '🐸',
+    supports_live: true,
+    supports_print: false,
+    name_en: 'Frog Jump',
+    name_ur: 'Frog Jump',
+    name_ar: 'Frog Jump',
+    name_hi: 'Frog Jump',
+    name_es: 'Frog Jump',
+    name_fr: 'Frog Jump',
+    description_en: 'Help the frog hop across the pond — land on the lily pad with the right answer and collect a star',
+  },
 ]
 
 export const ACTIVITY_TYPE_SLUGS = ACTIVITY_TYPES_SEED.map((t) => t.slug)

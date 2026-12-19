@@ -6,8 +6,44 @@ import { ALL_LOCALES } from '@/lib/seo/metadata'
 import JsonLd from '@/components/seo/JsonLd'
 import Breadcrumb from '@/components/seo/Breadcrumb'
 import EmptyActivitiesCTA from '@/components/activities/EmptyActivitiesCTA'
+import FrogJumpHubSection from '@/components/activities/FrogJumpHubSection'
 import { generateWebPageSchema } from '@/lib/seo/schema'
 import { fetchProgrammaticActivities, isIndexable } from '@/lib/seo/programmatic'
+
+// ─── Frog Jump hub (type 66, "frog game" landing) ─────────────────────────────
+// The frog hub carries a playable built-in game, a how-to-play
+// section, and the FAQ below, so it is a real content page even
+// before any frog games exist in the database. Other hubs keep
+// the generic template untouched. The FAQ text here is the
+// single source for both the visible section and the FAQPage
+// schema, so the two always match.
+const FROG_JUMP_FAQ = [
+  {
+    question: 'How do you play the frog game?',
+    answer:
+      'Read the question at the top of the pond, then tap the lily pad that carries the right answer. The frog hops across, lands on the pad, and collects a star. You can also press 1, 2, or 3, or use the left, down, and right arrow keys. One tap is the whole control scheme, so little kids can play it on a phone, tablet, or computer.',
+  },
+  {
+    question: 'Is the frog game free?',
+    answer:
+      'Yes. Frog Jump on EduPlay is completely free to play, with no adverts before or during the game and no sign-up needed to play the game on this page.',
+  },
+  {
+    question: 'What happens if the frog lands on the wrong lily pad?',
+    answer:
+      'The pad sinks with a gentle splash and a sleepy crocodile snout pops up to say hello — it never bites. You lose 1 of your 3 lives, the pad stays sunk so you remember, and the frog hops back to try another pad. The round goes on, so one wrong hop never ends the game.',
+  },
+  {
+    question: 'Can teachers make their own frog game with their own questions?',
+    answer:
+      'Yes. Tap “Make a Frog Jump game” on this page and add your own questions and answers for any subject or grade — maths, English, science, or anything else. The pond, lily pads, and wrong answers are built for you from your question list.',
+  },
+  {
+    question: 'What ages is the frog game for?',
+    answer:
+      'The starter game on this page uses gentle counting, adding, and word questions for young children. Because teachers can add their own questions, the same frog game works for older children too — the pond stays friendly while the questions grow with the class.',
+  },
+]
 
 // ─── Static params: 20 types × 11 locales ────────────────────────────────────
 
@@ -47,6 +83,23 @@ export async function generateMetadata({
     type: params.type,
     typeLabel,
   })
+  // Frog Jump hub: a playable game, how-to-play, and FAQ live on
+  // the page itself, so it is indexable on its own real content
+  // even while the database count is still zero.
+  if (params.type === 'frog-jump') {
+    const title = 'Frog Game — Free Frog Jump Game for Kids | EduPlay'
+    const description =
+      'Play the free frog game online: help the frog hop across the pond onto the lily pad with the right answer and collect stars. No adverts, no sign-up — and teachers can make their own frog game with their own questions.'
+    return {
+      ...base,
+      title,
+      description,
+      keywords: 'frog game, frog jump game, free frog game for kids, frog game online, lily pad game, frog maths game',
+      openGraph: { ...base.openGraph, title, description },
+      twitter: { ...base.twitter, title, description },
+      robots: { index: true, follow: true },
+    }
+  }
   if (!isIndexable(count)) {
     return { ...base, robots: { index: false, follow: true } }
   }
@@ -88,9 +141,23 @@ export default async function ActivityTypeHubPage({
     locale: params.locale,
   })
 
+  const faqJsonLd =
+    params.type === 'frog-jump'
+      ? {
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: FROG_JUMP_FAQ.map((item) => ({
+            '@type': 'Question',
+            name: item.question,
+            acceptedAnswer: { '@type': 'Answer', text: item.answer },
+          })),
+        }
+      : null
+
   return (
     <>
       <JsonLd data={jsonLd} />
+      {faqJsonLd ? <JsonLd data={faqJsonLd} /> : null}
 
       <main
         style={{
@@ -132,7 +199,9 @@ export default async function ActivityTypeHubPage({
               marginBottom: '1rem',
             }}
           >
-            Free {typeLabel} Activities for Teachers
+            {params.type === 'frog-jump'
+              ? 'Frog Game — Help the Frog Hop Across the Pond'
+              : `Free ${typeLabel} Activities for Teachers`}
           </h1>
           <p
             style={{
@@ -142,8 +211,9 @@ export default async function ActivityTypeHubPage({
               margin: '0 auto 1.5rem',
             }}
           >
-            {actType.description_en}. Browse the {typeLabel.toLowerCase()}s below
-            or create your own in minutes — completely free.
+            {params.type === 'frog-jump'
+              ? 'Play the free frog game right here: read the question, tap the lily pad with the right answer, and collect a star for every crossing. No adverts and no sign-up — or make your own frog game with your own questions in minutes.'
+              : `${actType.description_en}. Browse the ${typeLabel.toLowerCase()}s below or create your own in minutes — completely free.`}
           </p>
           <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'center', flexWrap: 'wrap' }}>
             <a
@@ -182,7 +252,104 @@ export default async function ActivityTypeHubPage({
           </div>
         </section>
 
-        {/* Stats bar */}
+        {params.type === 'frog-jump' ? (
+          <>
+            <section aria-labelledby="frog-play-heading" style={{ marginBottom: '2rem' }}>
+              <h2
+                id="frog-play-heading"
+                style={{
+                  fontSize: '1.5rem',
+                  fontFamily: 'var(--font-display)',
+                  marginBottom: '0.5rem',
+                  color: 'var(--color-text-primary)',
+                }}
+              >
+                Play the frog game now
+              </h2>
+              <p style={{ color: 'var(--color-text-secondary)', marginBottom: '1rem' }}>
+                Ten gentle starter questions — counting, adding, and words. Tap Start, read
+                each question, and tap the lily pad with the right answer. Your best score is
+                kept on this device only.
+              </p>
+              <div
+                style={{
+                  background: 'var(--color-surface)',
+                  borderRadius: 'var(--radius-lg)',
+                  border: '1px solid var(--color-border)',
+                  boxShadow: 'var(--shadow-card)',
+                }}
+              >
+                <FrogJumpHubSection locale={params.locale} />
+              </div>
+            </section>
+
+            <section aria-labelledby="frog-howto-heading" style={{ marginBottom: '2rem' }}>
+              <h2
+                id="frog-howto-heading"
+                style={{
+                  fontSize: '1.5rem',
+                  fontFamily: 'var(--font-display)',
+                  marginBottom: '0.75rem',
+                  color: 'var(--color-text-primary)',
+                }}
+              >
+                How to play Frog Jump
+              </h2>
+              <ol style={{ color: 'var(--color-text-secondary)', lineHeight: 1.7, paddingLeft: '1.25rem', margin: 0 }}>
+                <li>Read the question at the top of the pond — for example, “What is 2 + 6?”</li>
+                <li>Tap the lily pad that carries the right answer (8), or press 1, 2, or 3, or use the arrow keys. The big buttons under the pond work too.</li>
+                <li>The frog hops across, lands on the pad, and collects a star worth 10 points.</li>
+                <li>Land on a wrong pad and it sinks with a gentle splash: you lose 1 of your 3 lives, the pad stays sunk, and the frog hops back so you can try another pad.</li>
+                <li>Cross all 10 ponds to finish. Rounds 1 to 3 are Pond 1, rounds 4 to 7 are Pond 2, and rounds 8 to 10 are Pond 3 — later ponds have more reeds and drifting pads, but the rules never change.</li>
+              </ol>
+              <p style={{ color: 'var(--color-text-secondary)', lineHeight: 1.7, marginTop: '0.75rem' }}>
+                Teachers can turn any question list into a frog game: add questions and answers
+                for maths, English, science, or any subject and grade, and the pond and wrong
+                lily pads are built for you. The game is ad-free, and results are never saved
+                on the server — a child&apos;s best score stays on their own device.
+              </p>
+            </section>
+
+            <section aria-labelledby="frog-faq-heading" style={{ marginBottom: '2rem' }}>
+              <h2
+                id="frog-faq-heading"
+                style={{
+                  fontSize: '1.5rem',
+                  fontFamily: 'var(--font-display)',
+                  marginBottom: '0.75rem',
+                  color: 'var(--color-text-primary)',
+                }}
+              >
+                Frog game questions, answered
+              </h2>
+              <div style={{ display: 'grid', gap: '1rem' }}>
+                {FROG_JUMP_FAQ.map((item) => (
+                  <div
+                    key={item.question}
+                    style={{
+                      background: 'var(--color-surface)',
+                      borderRadius: 'var(--radius)',
+                      border: '1px solid var(--color-border)',
+                      padding: '1rem 1.25rem',
+                    }}
+                  >
+                    <h3 style={{ fontSize: '1.05rem', fontFamily: 'var(--font-display)', margin: '0 0 0.4rem', color: 'var(--color-text-primary)' }}>
+                      {item.question}
+                    </h3>
+                    <p style={{ color: 'var(--color-text-secondary)', lineHeight: 1.65, margin: 0 }}>
+                      {item.answer}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </section>
+          </>
+        ) : null}
+
+        {/* Stats bar — hidden on the frog hub, whose playable
+            game above is the real content; a zero count there
+            would read as an empty page. */}
+        {params.type !== 'frog-jump' ? (
         <div
           style={{
             display: 'grid',
@@ -226,6 +393,7 @@ export default async function ActivityTypeHubPage({
             </div>
           ))}
         </div>
+        ) : null}
 
         <section aria-labelledby="activities-heading">
           <h2

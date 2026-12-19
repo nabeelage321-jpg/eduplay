@@ -115,6 +115,7 @@ export const DB_TYPE_BY_SLUG: Record<string, string> = {
   'bomb-maze': 'bomb-maze',
   'hidden-hunt': 'hidden-hunt',
   'flipper-ball': 'flipper-ball',
+  'frog-jump': 'frog-jump',
 }
 
 export interface ProgrammaticActivity {

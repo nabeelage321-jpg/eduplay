@@ -45,6 +45,7 @@ import { buildPatternEchoRound } from '@/lib/pattern-echo'
 import { buildBombMazeRoundForConvert } from '@/lib/bomb-maze'
 import { buildHiddenHuntRound } from '@/lib/hidden-hunt'
 import { buildFlipperBallRound } from '@/lib/flipper-ball'
+import { buildFrogJumpRound } from '@/lib/frog-jump'
 
 export interface ConvertTarget {
   slug: string
@@ -118,6 +119,7 @@ export const CONVERT_TARGETS: ConvertTarget[] = [
   { slug: 'bomb-maze',       icon: '💣', name: 'Bomb Maze' },
   { slug: 'hidden-hunt',     icon: '🔍', name: 'Hidden Hunt' },
   { slug: 'flipper-ball',     icon: '🎱', name: 'Flipper Ball' },
+  { slug: 'frog-jump',        icon: '🐸', name: 'Frog Jump' },
 ]
 
 /** DB slug -> the key ActivityPlayer's component map uses. */
@@ -880,6 +882,25 @@ export function canConvertTo(
             ok: false,
             reason:
               'Flipper Ball needs at least two different answers to borrow as wrong targets in every round — one of these questions has no other answers to borrow from.',
+          }
+
+    // Frog Jump (type 66): the pond is generated from the
+    // game's own items, one round per question, so any question
+    // list where every item has at least two different answers
+    // to borrow as wrong lily pads plays.
+    case 'frog-jump':
+      return items.every((item) =>
+        buildFrogJumpRound(
+          item.prompt,
+          item.answer,
+          items.map((i) => i.answer),
+        ),
+      )
+        ? { ok: true, reason: '' }
+        : {
+            ok: false,
+            reason:
+              'Frog Jump needs at least two different answers to borrow as wrong lily pads in every round — one of these questions has no other answers to borrow from.',
           }
 
     default:

@@ -112,6 +112,7 @@ export const FILTER_TYPES: FilterOption[] = [
   { value: 'bomb-maze', label: 'Bomb Maze' },
   { value: 'hidden-hunt', label: 'Hidden Hunt' },
   { value: 'flipper-ball', label: 'Flipper Ball' },
+  { value: 'frog-jump', label: 'Frog Jump' },
 ]
 
 export const FILTER_GRADES: FilterOption[] = [

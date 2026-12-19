@@ -100,7 +100,7 @@ export const HELPER_OPEN_EVENT = 'eduplay:open-helper'
 export type HelperFeature = { title: string; line: string; path: string }
 
 export const HELPER_FEATURES: readonly HelperFeature[] = [
-  { title: 'Play Games', line: '65 game types to play — pick one and play!', path: '/play-games' },
+  { title: 'Play Games', line: '66 game types to play — pick one and play!', path: '/play-games' },
   { title: 'Spin the Wheel and Play', line: 'Spin the wheel, land on a game, and play it!', path: '/#spin-the-wheel' },
   { title: 'Live Game Rooms', line: 'Play together — host a game or join with a room code.', path: '/live' },
   { title: 'Make a game with a prompt', line: 'Type a topic and AI makes a game for you.', path: '/prompt-to-game' },

@@ -2,7 +2,7 @@
  * Spin the Wheel and Play — pure helpers (2026-11-08, owner order).
  *
  * The homepage wheel has one segment per game type (ACTIVITY_TYPE_META
- * is the single source of truth — 65 types). A spin picks ONLY a game
+ * is the single source of truth — 66 types). A spin picks ONLY a game
  * type — one of the 65 segments, uniform random. It NEVER picks a
  * specific subject/grade game: the subject/grade is the kid's own
  * choice (owner correction 2026-11-08 11:30 PKT). Play takes the kid

@@ -75,4 +75,5 @@ export const ACTIVITY_TYPE_META = [
   { slug: 'bomb-maze',       icon: '💣', name: 'Bomb Maze',       desc: 'Find the right star, open the golden goal, and dodge the sleepy bombs' },
   { slug: 'hidden-hunt',     icon: '🔍', name: 'Hidden Hunt',     desc: 'Hunt through the park and peek behind the right hiding place to find the hidden answer' },
   { slug: 'flipper-ball',     icon: '🎱', name: 'Flipper Ball',     desc: 'Work the flippers and bat the ball into the target with the right answer' },
+  { slug: 'frog-jump',        icon: '🐸', name: 'Frog Jump',        desc: 'Help the frog hop across the pond — land on the lily pad with the right answer and collect a star' },
 ]
