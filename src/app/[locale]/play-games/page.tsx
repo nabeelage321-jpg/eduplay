@@ -174,6 +174,7 @@ export default async function PlayGamesPage({ params: paramsPromise }: { params:
               { slug: 'country-wheel', label: '🌍 Country wheel' },
               { slug: 'random-name-picker', label: '🎡 Random name picker' },
               { slug: 'would-you-rather-for-kids', label: '🤔 Would you rather for kids' },
+              { slug: 'ice-breaker-questions', label: '🧊 Ice breaker questions' },
             ].map((t) => (
               <a
                 key={t.slug}
